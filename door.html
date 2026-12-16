@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개나리주공아파트 — 현관</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0000ee;--seen:#551a8b;--here:#ffd400;--h:min(70vh,600px)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;font:11px/1.4 "IBM Plex Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96'%3E%3Cpath d='M117 48h6M120 45v6' stroke='%23000' stroke-width='.5'/%3E%3C/svg%3E")}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid}
+a:visited{color:var(--seen)}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:6px 12px;background:#fff;border-bottom:1px solid #000}
+
+#hall{position:relative;border-bottom:1px solid #000;width:100%;display:flex;justify-content:center}
+#frame{position:relative;height:var(--h);aspect-ratio:1/2;border:1px solid #000;border-bottom:0;perspective:1400px;background:var(--here)}
+#leaf{position:absolute;inset:0 3px 0 0;background:#fff;border-right:1px solid #000;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),right .4s;backface-visibility:hidden}
+#frame:has(#handle:hover) #leaf{right:8px}
+body.open #leaf{transform:rotateY(-105deg)}
+
+#leaf>*{position:absolute}
+.panel{left:12%;right:12%;border:.5px solid #000}
+#plate{top:9%;left:50%;translate:-50%;padding:1px 8px;border:1px solid #000;background:#fff;font-size:11px}
+#scope{top:26%;left:calc(50% - 7px);width:14px;height:14px;border:1px solid #000;border-radius:50%;background:radial-gradient(#000 40%,#fff 45%)}
+#scope:hover{background:radial-gradient(var(--here) 40%,#fff 45%)}
+#lock{top:36%;right:8%;width:24%;border:1px solid #000;background:#fff;padding:10px 7px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#screen{grid-column:1/-1;height:14px;margin-bottom:3px;border:.5px solid #000;font-size:9px;text-align:center;letter-spacing:2px}
+#lock button{aspect-ratio:1;border:.5px solid #000;font-size:9px}
+#lock button:active{background:var(--blue);color:#fff}
+#handle{top:58%;right:7%;width:30%;height:22px;border:1px solid #000;border-right-width:14px;background:#fff}
+#handle:hover{rotate:-8deg;transform-origin:right}
+.tag{background:#fff;border:1px solid #000;padding:4px 6px;font-size:10px;white-space:nowrap}
+#flyer{top:62%;left:16%;rotate:-6deg;border-bottom:1px solid #000}
+#flyer:hover{background:var(--here)}
+#milk{top:80%;left:33%;width:34%;height:16px;border:1px solid #000;font-size:9px;text-align:center}
+
+#pots{position:absolute;bottom:-1px;left:calc(50% + var(--h)/4 + 18px)}
+#pots a{border:0}
+#pots polygon{fill:#fff;stroke:#000}
+#pots a:hover polygon{fill:var(--here)}
+</style>
+</head>
+<body>
+
+<header><span>개나리주공아파트 15층 복도</span><span>20.15 앞</span></header>
+
+<div id="hall">
+  <div id="frame">
+    <div id="leaf">
+      <div class="panel" style="top:6%;height:40%"></div>
+      <div class="panel" style="top:52%;height:42%"></div>
+      <div id="plate">20.15</div>
+      <div class="tag" style="top:17%;left:14%;rotate:3deg;font-size:9px">가스검침 ㅇ</div>
+      <button id="scope" title="안에서 빛이 새어 나와"></button>
+      <div id="lock">
+        <div id="screen"></div>
+        <button>1</button><button>2</button><button>3</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button>7</button><button>8</button><button>9</button>
+        <button>*</button><button>0</button><button>#</button>
+      </div>
+      <button id="handle" aria-label="문 열기"></button>
+      <a class="tag" id="flyer" href="index.html#n-flyer">중국집<br>짜장 · 짬뽕 · 탕수육<br>☎ 배달됩니다</a>
+      <div id="milk">우유</div>
+    </div>
+  </div>
+  <svg id="pots" width="60" height="78">
+    <a href="index.html#n-dayuk"><title>16.13</title><polygon points="13.5,.5 46.5,.5 42.5,22.5 17.5,22.5"/></a>
+    <a href="index.html#n-pot2"><title>17.07</title><polygon points="7.5,23.5 52.5,23.5 47.5,47.5 12.5,47.5"/></a>
+    <a href="index.html#n-pot2"><title>17.07</title><polygon points=".5,47.5 59.5,47.5 53.5,77.5 6.5,77.5"/></a>
+  </svg>
+</div>
+
+<p>손잡이를 당기거나 번호 네 자리를 눌러 주세요 · <a href="index.html#n-hub">그냥 들어가기</a></p>
+
+<script>
+const screen = document.getElementById('screen');
+let code = '';
+
+function openDoor() {
+  document.body.classList.add('open');
+  setTimeout(() => location.href = 'index.html#n-hub', 1500);
+}
+
+document.getElementById('handle').onclick = openDoor;
+
+document.querySelectorAll('#lock button').forEach(b => b.onclick = () => {
+  code = b.textContent === '*' ? '' : code + b.textContent;
+  screen.textContent = '•'.repeat(code.length);
+  if (code.length === 4 || b.textContent === '#') {
+    screen.textContent = '띠리릭';
+    openDoor();
+  }
+});
+</script>
+</body>
+</html>
