@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개나리주공아파트 — 현관</title>
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
-<link rel="shortcut icon" href="favicon.ico?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#0000ee;--seen:#551a8b;--here:#ffd400;--h:min(70vh,600px)}
 *{box-sizing:border-box}
@@ -80,17 +79,22 @@ header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-be
 
 <script>
 let code = '';
-const scr = document.getElementById('screen');
-const open = () => {
+const screen = document.getElementById('screen');
+
+function openDoor() {
   document.body.classList.add('open');
   setTimeout(() => location = 'house.html#n-hub', 1000);
-};
+}
 
-document.getElementById('handle').onclick = open;
+document.getElementById('handle').onclick = openDoor;
 
 document.querySelectorAll('#lock button').forEach(b => b.onclick = () => {
   code = b.textContent == '*' ? '' : code + b.textContent;
-  scr.textContent = code.length == 4 || b.textContent == '#' ? (open(), '띠리릭') : '•'.repeat(code.length);
+  screen.textContent = '•'.repeat(code.length);
+  if (code.length == 4 || b.textContent == '#') {
+    screen.textContent = '띠리릭';
+    openDoor();
+  }
 });
 </script>
 </body>
