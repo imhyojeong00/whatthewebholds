@@ -20,10 +20,9 @@ button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:6px 12px;background:#fff;border-bottom:1px solid #000}
 
 #hall{position:relative;border-bottom:1px solid #000;width:100%;display:flex;justify-content:center}
-#frame{position:relative;height:var(--h);aspect-ratio:1/2;border:1px solid #000;border-bottom:0;perspective:1400px;background:var(--here)}
-#leaf{position:absolute;inset:0 3px 0 0;background:#fff;border-right:1px solid #000;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,.05,.3,1),right .4s;backface-visibility:hidden}
-#frame:has(#handle:hover) #leaf{right:8px}
-body.open #leaf{transform:rotateY(-105deg)}
+#frame{position:relative;height:var(--h);aspect-ratio:1/2;border:1px solid #000;border-bottom:0;background:var(--here)}
+#leaf{position:absolute;inset:0 3px 0 0;background:#fff;border-right:1px solid #000;transform-origin:left;transition:transform 1s}
+.open #leaf{transform:scaleX(0)}
 
 #leaf>*{position:absolute}
 .panel{left:12%;right:12%;border:.5px solid #000}
@@ -35,7 +34,6 @@ body.open #leaf{transform:rotateY(-105deg)}
 #lock button{aspect-ratio:1;border:.5px solid #000;font-size:9px}
 #lock button:active{background:var(--blue);color:#fff}
 #handle{top:58%;right:7%;width:30%;height:22px;border:1px solid #000;border-right-width:14px;background:#fff}
-#handle:hover{rotate:-8deg;transform-origin:right}
 .tag{background:#fff;border:1px solid #000;padding:4px 6px;font-size:10px;white-space:nowrap}
 #flyer{top:62%;left:16%;rotate:-6deg;border-bottom:1px solid #000}
 #flyer:hover{background:var(--here)}
@@ -58,7 +56,7 @@ body.open #leaf{transform:rotateY(-105deg)}
       <div class="panel" style="top:52%;height:42%"></div>
       <div id="plate">20.15</div>
       <div class="tag" style="top:17%;left:14%;rotate:3deg;font-size:9px">가스검침 ㅇ</div>
-      <button id="scope" title="안에서 빛이 새어 나와"></button>
+      <button id="scope"></button>
       <div id="lock">
         <div id="screen"></div>
         <button>1</button><button>2</button><button>3</button>
@@ -72,32 +70,27 @@ body.open #leaf{transform:rotateY(-105deg)}
     </div>
   </div>
   <svg id="pots" width="60" height="78">
-    <a href="house.html#n-dayuk"><title>16.13</title><polygon points="13.5,.5 46.5,.5 42.5,22.5 17.5,22.5"/></a>
-    <a href="house.html#n-pot2"><title>17.07</title><polygon points="7.5,23.5 52.5,23.5 47.5,47.5 12.5,47.5"/></a>
-    <a href="house.html#n-pot2"><title>17.07</title><polygon points=".5,47.5 59.5,47.5 53.5,77.5 6.5,77.5"/></a>
+    <a href="house.html#n-dayuk"><polygon points="13.5,.5 46.5,.5 42.5,22.5 17.5,22.5"/></a>
+    <a href="house.html#n-pot2"><polygon points="7.5,23.5 52.5,23.5 47.5,47.5 12.5,47.5"/></a>
+    <a href="house.html#n-pot2"><polygon points=".5,47.5 59.5,47.5 53.5,77.5 6.5,77.5"/></a>
   </svg>
 </div>
 
 <p>손잡이를 당기거나 번호 네 자리를 눌러 주세요 · <a href="house.html#n-hub">그냥 들어가기</a></p>
 
 <script>
-const screen = document.getElementById('screen');
 let code = '';
-
-function openDoor() {
+const scr = document.getElementById('screen');
+const open = () => {
   document.body.classList.add('open');
-  setTimeout(() => location.href = 'house.html#n-hub', 1500);
-}
+  setTimeout(() => location = 'house.html#n-hub', 1000);
+};
 
-document.getElementById('handle').onclick = openDoor;
+document.getElementById('handle').onclick = open;
 
 document.querySelectorAll('#lock button').forEach(b => b.onclick = () => {
-  code = b.textContent === '*' ? '' : code + b.textContent;
-  screen.textContent = '•'.repeat(code.length);
-  if (code.length === 4 || b.textContent === '#') {
-    screen.textContent = '띠리릭';
-    openDoor();
-  }
+  code = b.textContent == '*' ? '' : code + b.textContent;
+  scr.textContent = code.length == 4 || b.textContent == '#' ? (open(), '띠리릭') : '•'.repeat(code.length);
 });
 </script>
 </body>
